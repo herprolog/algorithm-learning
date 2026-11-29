@@ -1,0 +1,1022 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N-gramで文章を生成してみよう</title>
+<style>
+:root {
+    --primary: #2563eb;
+    --primary-light: #eff6ff;
+    --dark: #1e293b;
+    --text: #334155;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+    --green: #15803d;
+    --orange: #c2410c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.85;
+}
+
+header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: white;
+    padding: 65px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: clamp(26px, 5vw, 38px);
+    margin: 0 0 15px;
+}
+
+header p {
+    max-width: 750px;
+    margin: auto;
+    color: #dbeafe;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+section {
+    background: white;
+    padding: 30px;
+    margin-bottom: 25px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+h2 {
+    font-size: 24px;
+    color: var(--dark);
+    border-bottom: 3px solid var(--primary);
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+h3 {
+    font-size: 19px;
+    color: var(--dark);
+    margin-top: 30px;
+}
+
+p { margin: 12px 0; }
+
+.lead {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.example {
+    background: var(--primary-light);
+    border-left: 4px solid var(--primary);
+    padding: 16px 20px;
+    border-radius: 5px;
+    margin: 18px 0;
+}
+
+.note {
+    background: #fff7ed;
+    border-left: 4px solid #f97316;
+    padding: 15px 20px;
+    border-radius: 5px;
+    margin: 18px 0;
+}
+
+.success {
+    background: #f0fdf4;
+    border-left: 4px solid var(--green);
+    padding: 15px 20px;
+    border-radius: 5px;
+    margin: 18px 0;
+}
+
+.formula {
+    text-align: center;
+    background: #f1f5f9;
+    padding: 20px;
+    border-radius: 8px;
+    font-size: 19px;
+    font-weight: bold;
+    margin: 20px 0;
+    overflow-wrap: anywhere;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    background: #f1f5f9;
+}
+
+.demo {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+    margin-top: 20px;
+}
+
+.demo label {
+    display: block;
+    font-weight: bold;
+    margin: 15px 0 5px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+button.secondary {
+    background: #475569;
+}
+
+.result {
+    background: white;
+    padding: 18px;
+    margin-top: 15px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    min-height: 65px;
+    overflow-wrap: anywhere;
+}
+
+.token {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1e40af;
+    border-radius: 5px;
+    padding: 5px 9px;
+    margin: 3px;
+    font-weight: bold;
+}
+
+.code-area {
+    position: relative;
+    margin: 15px 0 25px;
+}
+
+pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 22px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.65;
+    white-space: pre;
+}
+
+.copy-button {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    margin: 0;
+    background: #475569;
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+.step {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    margin: 20px 0;
+}
+
+.step-number {
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    min-width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 20px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+    section { padding: 20px 15px; }
+    .container { padding: 0 12px; }
+    header { padding: 45px 15px; }
+    th, td { padding: 8px; font-size: 13px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>N-gramで文章を生成してみよう</h1>
+    <p>
+        コンピュータは、どのように次の単語を予測するのでしょうか？
+        N-gramというシンプルな言語モデルを使って、
+        文章生成の仕組みを体験してみましょう。
+    </p>
+</header>
+
+<main class="container">
+
+<!-- 1 -->
+<section>
+    <h2>1. N-gramとは？</h2>
+
+    <p class="lead">
+        N-gramとは、連続するN個の単語をひとまとまりとして扱う方法です。
+    </p>
+
+    <p>
+        例えば、次の文章を考えてみましょう。
+    </p>
+
+    <div class="example">
+        私は 今日 学校に 行った
+    </div>
+
+    <p>
+        この文章を単語に分割すると、次のようになります。
+    </p>
+
+    <div>
+        <span class="token">私</span>
+        <span class="token">は</span>
+        <span class="token">今日</span>
+        <span class="token">学校に</span>
+        <span class="token">行った</span>
+    </div>
+
+    <p>
+        N-gramでは、この単語の並びをN個ずつ取り出します。
+    </p>
+
+    <h3>N=2の場合（Bigram）</h3>
+
+    <p>2個ずつ単語を取り出します。</p>
+
+    <div class="example">
+        (私, は)<br>
+        (は, 今日)<br>
+        (今日, 学校に)<br>
+        (学校に, 行った)
+    </div>
+
+    <h3>N=3の場合（Trigram）</h3>
+
+    <p>3個ずつ単語を取り出します。</p>
+
+    <div class="example">
+        (私, は, 今日)<br>
+        (は, 今日, 学校に)<br>
+        (今日, 学校に, 行った)
+    </div>
+
+    <h3>Nの値による違い</h3>
+
+    <table>
+        <tr>
+            <th>N</th>
+            <th>名称</th>
+            <th>予測に使用する単語数</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>Unigram</td>
+            <td>0個</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Bigram</td>
+            <td>1個</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>Trigram</td>
+            <td>2個</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>4-gram</td>
+            <td>3個</td>
+        </tr>
+    </table>
+
+    <div class="note">
+        N-gramモデルでは、直前のN-1個の単語を参考にして、
+        次に出現する単語を予測します。
+    </div>
+</section>
+
+<!-- 2 -->
+<section>
+    <h2>2. N-gramによる文章生成の仕組み</h2>
+
+    <p>
+        N-gramを使って文章を生成するには、
+        まず大量の文章から単語の並びと、その次に現れる単語を調べます。
+    </p>
+
+    <h3>① 単語の出現パターンを調べる</h3>
+
+    <p>
+        次のような文章が学習データとして存在するとします。
+    </p>
+
+    <div class="example">
+        私 は 学校 に 行く<br>
+        私 は 学校 に 行った<br>
+        私 は 家 に 帰る
+    </div>
+
+    <p>
+        N=2の場合、直前の単語と次の単語の組み合わせを数えます。
+    </p>
+
+    <table>
+        <tr>
+            <th>直前の単語</th>
+            <th>次の単語</th>
+            <th>出現回数</th>
+        </tr>
+        <tr>
+            <td>私</td>
+            <td>は</td>
+            <td>3</td>
+        </tr>
+        <tr>
+            <td>は</td>
+            <td>学校</td>
+            <td>2</td>
+        </tr>
+        <tr>
+            <td>は</td>
+            <td>家</td>
+            <td>1</td>
+        </tr>
+        <tr>
+            <td>学校</td>
+            <td>に</td>
+            <td>2</td>
+        </tr>
+    </table>
+
+    <h3>② 出現確率を計算する</h3>
+
+    <p>
+        「は」の次に「学校」が出現する確率を考えてみましょう。
+    </p>
+
+    <p>
+        「は」の次に出現した単語は、「学校」が2回、「家」が1回です。
+    </p>
+
+    <div class="formula">
+        P(学校 | は) = 2 / 3
+    </div>
+
+    <div class="formula">
+        P(家 | は) = 1 / 3
+    </div>
+
+    <p>
+        このように、過去の文章における出現回数から、
+        次の単語が出現する確率を求めます。
+    </p>
+
+    <h3>③ 確率に応じて次の単語を選ぶ</h3>
+
+    <p>
+        次の単語を必ず最も確率が高いものにする必要はありません。
+        出現確率に応じてランダムに選択することで、
+        毎回異なる文章を生成できます。
+    </p>
+
+    <div class="success">
+        今回のプログラムでは、出現頻度を重みとして利用する
+        <code>random.choices()</code> を使います。
+    </div>
+</section>
+
+<!-- 3 -->
+<section>
+    <h2>3. 実際に文章を生成してみよう</h2>
+
+    <p>
+        N-gramによる文章生成を簡単なデモで体験してみましょう。
+        学習データとNの値を変更すると、生成される文章も変わります。
+    </p>
+
+    <div class="demo">
+        <label for="demoText">学習データ（単語を半角スペースで区切る）</label>
+        <textarea id="demoText">私 は 学校 に 行く
+私 は 学校 に 行った
+私 は 家 に 帰る
+今日 は 学校 に 行く
+今日 は 家 に 帰る
+私 は 今日 学校 に 行く</textarea>
+
+        <label for="nValue">Nの値</label>
+        <select id="nValue">
+            <option value="2">N = 2（Bigram）</option>
+            <option value="3" selected>N = 3（Trigram）</option>
+            <option value="4">N = 4</option>
+        </select>
+
+        <label for="startWords">開始する単語（半角スペース区切り）</label>
+        <input id="startWords" value="私 は">
+
+        <label for="lengthValue">生成する単語数</label>
+        <input id="lengthValue" type="number" min="1" max="100" value="10">
+
+        <button onclick="generateDemo()">文章を生成する</button>
+        <button class="secondary" onclick="showPatterns()">学習データを確認する</button>
+
+        <h3>生成結果</h3>
+        <div id="demoResult" class="result">
+            ここに生成された文章が表示されます。
+        </div>
+
+        <h3>学習した単語の組み合わせ</h3>
+        <div id="patternResult" class="result">
+            「学習データを確認する」を押してください。
+        </div>
+    </div>
+
+    <div class="note">
+        このデモでは、説明を簡単にするため、
+        あらかじめ半角スペースで区切られた単語を使用しています。
+        実際の日本語文章を処理するときには、形態素解析や
+        日本語Tokenizerを利用します。
+    </div>
+</section>
+
+<!-- 4 -->
+<section>
+    <h2>4. アルゴリズムの流れ</h2>
+
+    <p>
+        ここまでの仕組みをプログラムとして実装すると、
+        次のような流れになります。
+    </p>
+
+    <div class="step">
+        <div class="step-number">1</div>
+        <div>
+            <b>文章を単語に分割する</b>
+            <p>Tokenizerを使って文章を単語の並びに変換します。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <div class="step-number">2</div>
+        <div>
+            <b>N-gramを構築する</b>
+            <p>連続するN-1個の単語と、その次の単語の出現回数を記録します。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <div class="step-number">3</div>
+        <div>
+            <b>開始する単語を決める</b>
+            <p>文章の最初となるN-1個の単語を指定します。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <div class="step-number">4</div>
+        <div>
+            <b>次の単語を選択する</b>
+            <p>直前のN-1個の単語に続く単語を、出現頻度に応じて選びます。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <div class="step-number">5</div>
+        <div>
+            <b>文章を完成させる</b>
+            <p>追加した単語を含めて、再び次の単語を選択します。指定した長さになるまで繰り返します。</p>
+        </div>
+    </div>
+
+    <div class="example">
+        例えば、N=3の場合は次のようになります。<br><br>
+        開始：私 は<br>
+        ↓<br>
+        次の単語：今日<br>
+        ↓<br>
+        現在の単語：私 は 今日<br>
+        ↓<br>
+        次の単語：学校<br>
+        ↓<br>
+        現在の単語：私 は 今日 学校<br>
+        ↓<br>
+        さらに次の単語を選択
+    </div>
+</section>
+
+<!-- 5 -->
+<section>
+    <h2>5. Google Colabで実装してみよう</h2>
+
+    <p class="lead">
+        ここからは、実際にPythonを使って文章生成プログラムを作成します。
+    </p>
+
+    <p>
+        今回は青空文庫で公開されている「星の王子さま」を学習データとして使用します。
+        Google Colabを使えば、パソコンにPythonの環境を構築しなくても実行できます。
+    </p>
+
+    <h3>① Google Colabを開く</h3>
+
+    <p>
+        以下のリンクからGoogle Colabを開き、新しいノートブックを作成してください。
+    </p>
+
+    <p>
+        <a href="https://colab.research.google.com/" target="_blank" rel="noopener">
+            Google Colabを開く
+        </a>
+    </p>
+
+    <h3>② 必要なライブラリをインストールする</h3>
+
+    <p>
+        最初のセルに以下のコードを貼り付けて実行してください。
+    </p>
+
+    <div class="code-area">
+        <button class="copy-button" onclick="copyCode('code1')">コピー</button>
+        <pre id="code1">!pip install 'fugashi[unidic-lite]' transformers beautifulsoup4 lxml</pre>
+    </div>
+
+    <h3>③ 学習する文章を取得する</h3>
+
+    <p>
+        次に、青空文庫から「星の王子さま」の文章を取得します。
+        HTMLにはルビなどが含まれるため、本文部分だけを抽出します。
+    </p>
+
+    <div class="code-area">
+        <button class="copy-button" onclick="copyCode('code2')">コピー</button>
+        <pre id="code2">import requests
+from bs4 import BeautifulSoup
+
+# 青空文庫「星の王子さま」
+url = 'https://www.aozora.gr.jp/cards/001265/files/46817_24670.html'
+
+response = requests.get(url)
+response.raise_for_status()
+
+# HTMLを解析
+soup = BeautifulSoup(response.content, 'lxml')
+
+# 本文を抽出
+main_text = soup.find('div', class_='main_text')
+
+if main_text is None:
+    raise ValueError('本文が見つかりませんでした')
+
+text = main_text.get_text()
+
+# あとがき以降を除外
+text = text.split('あとがき')[0]
+
+# 改ページ表記を除去
+text = text.replace('\n［＃改ページ］\n', '')
+
+# 冒頭200文字を確認
+print(text[:200])</pre>
+    </div>
+
+    <h3>④ 文章を単語に分割する</h3>
+
+    <p>
+        日本語は英語のように単語と単語の間に空白がありません。
+        そのため、文章をそのままN-gramに渡すことはできません。
+    </p>
+
+    <p>
+        今回は東北大学が公開している日本語BERTのTokenizerを使用します。
+    </p>
+
+    <div class="code-area">
+        <button class="copy-button" onclick="copyCode('code3')">コピー</button>
+        <pre id="code3">from transformers import BertJapaneseTokenizer
+
+MODEL_NAME = 'cl-tohoku/bert-base-japanese-whole-word-masking'
+
+tokenizer = BertJapaneseTokenizer.from_pretrained(MODEL_NAME)
+
+# 文章を単語単位に分割
+tokens = tokenizer.tokenize(text)
+
+# 最初の20単語を確認
+print(tokens[:20])
+
+print('単語数:', len(tokens))</pre>
+    </div>
+
+    <div class="note">
+        Tokenizerは文章を分割するためのものです。
+        今回はBERTの文章生成機能を利用しているわけではありません。
+        文章生成には、これから実装するN-gramモデルを使用します。
+    </div>
+
+    <h3>⑤ N-gramモデルを構築する</h3>
+
+    <p>
+        次に、N-gramモデルを構築する関数を作ります。
+        直前のN-1個の単語をキーとして、その次に出現した単語の回数を記録します。
+    </p>
+
+    <div class="code-area">
+        <button class="copy-button" onclick="copyCode('code4')">コピー</button>
+        <pre id="code4">from collections import defaultdict, Counter
+
+def build_ngram(tokens, N):
+    ngrams = defaultdict(Counter)
+
+    for i in range(len(tokens) - N + 1):
+        # 直前のN-1個の単語
+        prefix = tuple(tokens[i:i + N - 1])
+
+        # 次に出現する単語
+        next_word = tokens[i + N - 1]
+
+        # 出現回数を記録
+        ngrams[prefix][next_word] += 1
+
+    return ngrams</pre>
+    </div>
+
+    <h3>⑥ 文章を生成する関数を作る</h3>
+
+    <p>
+        構築したN-gramモデルを使って、実際に文章を生成します。
+    </p>
+
+    <div class="code-area">
+        <button class="copy-button" onclick="copyCode('code5')">コピー</button>
+        <pre id="code5">import random
+
+def generate_text(ngrams, start, length, N):
+    # 開始する単語をコピー
+    result = list(start)
+
+    # N-1個の単語が必要
+    if len(result) != N - 1:
+        raise ValueError(f'開始単語は{N-1}個必要です')
+
+    for _ in range(length):
+        # 直前のN-1個の単語を取り出す
+        prefix = tuple(result[-(N - 1):])
+
+        # 次の単語の候補を取得
+        next_words = ngrams.get(prefix)
+
+        # 続く単語が存在しない場合は終了
+        if not next_words:
+            break
+
+        # 出現頻度に応じて次の単語を選択
+        next_word = random.choices(
+            list(next_words.keys()),
+            weights=list(next_words.values()),
+            k=1
+        )[0]
+
+        result.append(next_word)
+
+    return ''.join(result)</pre>
+    </div>
+
+    <h3>⑦ 文章を生成してみる</h3>
+
+    <p>
+        最後に、Nの値と開始する単語を指定して実行します。
+    </p>
+
+    <div class="code-area">
+        <button class="copy-button" onclick="copyCode('code6')">コピー</button>
+        <pre id="code6"># 開始する単語
+top = ["心", "で", "なく", "ちゃ", "、", "よく", "見え", "ない", "。"]
+
+# Nを2～10まで変更して文章を生成
+for N in range(2, 11):
+    print(f'\nN={N}')
+
+    # N-1個の単語を開始位置にする
+    start = top[:N - 1]
+
+    # N-gramモデルを構築
+    ngrams = build_ngram(tokens, N)
+
+    # 文章を生成
+    generated = generate_text(ngrams, start, 100, N)
+
+    print(generated)</pre>
+    </div>
+
+    <div class="success">
+        これでN-gramによる文章生成プログラムは完成です。
+        Nの値を変えることで、直前の何個の単語を参考にして
+        文章を生成するかを変更できます。
+    </div>
+</section>
+
+<!-- 6 -->
+<section>
+    <h2>6. Nの値を変えると何が変わる？</h2>
+
+    <h3>Nが小さい場合</h3>
+
+    <p>
+        直前の少ない単語だけを参考にするため、
+        多くの候補から次の単語を選べます。
+    </p>
+
+    <ul>
+        <li>文章の自由度が高い</li>
+        <li>元の文章とは異なる組み合わせが生まれやすい</li>
+        <li>文脈が不自然になることもある</li>
+    </ul>
+
+    <h3>Nが大きい場合</h3>
+
+    <p>
+        より多くの単語を参考にするため、
+        元の文章の言い回しを反映しやすくなります。
+    </p>
+
+    <ul>
+        <li>直前の文脈を考慮しやすい</li>
+        <li>元の文章に近い表現が出やすい</li>
+        <li>一致する単語の並びが少なくなり、生成が途中で止まりやすい</li>
+    </ul>
+
+    <div class="note">
+        Nを大きくすれば必ず文章の質が上がるわけではありません。
+        学習データの量とNの値のバランスが重要です。
+    </div>
+</section>
+
+<!-- 7 -->
+<section>
+    <h2>7. 今回のプログラムの限界</h2>
+
+    <p>
+        N-gramは比較的簡単に実装できる一方で、いくつかの弱点があります。
+    </p>
+
+    <h3>① 長い文脈を理解できない</h3>
+
+    <p>
+        N-gramは直前のN-1個の単語しか参考にしません。
+        そのため、文章全体の意味や遠く離れた単語同士の関係は考慮できません。
+    </p>
+
+    <h3>② 学習データにない並びに対応できない</h3>
+
+    <p>
+        学習データに存在しない単語の並びが現れると、
+        次の単語を選べなくなります。
+    </p>
+
+    <h3>③ Nを大きくするとデータが不足する</h3>
+
+    <p>
+        Nを大きくするほど、同じ単語の並びが学習データに登場する回数は少なくなります。
+        そのため、予測できる状況が限られます。
+    </p>
+
+    <h3>④ 文章の意味を理解しているわけではない</h3>
+
+    <p>
+        N-gramは単語の出現パターンを利用しているだけです。
+        文章の意味を理解して、論理的に文章を作っているわけではありません。
+    </p>
+</section>
+
+<!-- 8 -->
+<section>
+    <h2>8. 挑戦してみよう</h2>
+
+    <p>
+        プログラムを理解できたら、以下の課題に取り組んでみましょう。
+    </p>
+
+    <h3>課題1：Nの値を変更する</h3>
+    <p>
+        N=2、N=3、N=5、N=8で文章を生成し、
+        それぞれの文章にどのような違いがあるか比較してみましょう。
+    </p>
+
+    <h3>課題2：別の文章を学習させる</h3>
+    <p>
+        青空文庫から別の作品を取得して、
+        学習データを変更してみましょう。
+        作品によって生成される文章はどう変わるでしょうか？
+    </p>
+
+    <h3>課題3：生成する単語数を変更する</h3>
+    <p>
+        生成する単語数を10、100、1000に変更して、
+        文章の長さや自然さを比較してみましょう。
+    </p>
+
+    <h3>課題4：ランダムな選択方法を変更する</h3>
+    <p>
+        現在は出現頻度に応じて単語を選択しています。
+        最も出現頻度が高い単語を常に選択するように変更すると、
+        文章はどのように変化するでしょうか？
+    </p>
+</section>
+
+</main>
+
+<footer>
+    N-gramによる文章生成を学ぼう
+</footer>
+
+<script>
+// デモ用のN-gram構築
+function buildDemoNgram(tokens, N) {
+    const ngrams = new Map();
+
+    for (let i = 0; i <= tokens.length - N; i++) {
+        const prefix = tokens.slice(i, i + N - 1).join(' ');
+        const nextWord = tokens[i + N - 1];
+
+        if (!ngrams.has(prefix)) {
+            ngrams.set(prefix, new Map());
+        }
+
+        const counts = ngrams.get(prefix);
+        counts.set(nextWord, (counts.get(nextWord) || 0) + 1);
+    }
+
+    return ngrams;
+}
+
+// 重みに応じて単語をランダム選択
+function weightedChoice(counts) {
+    const entries = [...counts.entries()];
+    const total = entries.reduce((sum, item) => sum + item[1], 0);
+
+    let random = Math.random() * total;
+
+    for (const [word, count] of entries) {
+        random -= count;
+
+        if (random < 0) {
+            return word;
+        }
+    }
+
+    return entries[entries.length - 1][0];
+}
+
+// 文章生成
+function generateDemo() {
+    const source = document.getElementById('demoText').value;
+    const N = Number(document.getElementById('nValue').value);
+    const start = document.getElementById('startWords').value.trim().split(/\s+/);
+    const length = Number(document.getElementById('lengthValue').value);
+
+    if (start.length !== N - 1) {
+        document.getElementById('demoResult').textContent =
+            `N=${N}の場合、開始単語は${N - 1}個必要です。`;
+        return;
+    }
+
+    if (!Number.isInteger(length) || length < 1 || length > 100) {
+        document.getElementById('demoResult').textContent =
+            '生成する単語数は1～100の整数にしてください。';
+        return;
+    }
+
+    const tokens = source
+        .split(/\s+/)
+        .filter(word => word.length > 0);
+
+    const ngrams = buildDemoNgram(tokens, N);
+    const result = [...start];
+
+    for (let i = 0; i < length; i++) {
+        const prefix = result.slice(-(N - 1)).join(' ');
+        const counts = ngrams.get(prefix);
+
+        if (!counts) break;
+
+        result.push(weightedChoice(counts));
+    }
+
+    document.getElementById('demoResult').textContent =
+        result.join(' ');
+}
+
+// 学習したパターンを表示
+function showPatterns() {
+    const source = document.getElementById('demoText').value;
+    const N = Number(document.getElementById('nValue').value);
+
+    const tokens = source
+        .split(/\s+/)
+        .filter(word => word.length > 0);
+
+    const ngrams = buildDemoNgram(tokens, N);
+
+    let html = '';
+
+    for (const [prefix, counts] of ngrams) {
+        const next = [...counts.entries()]
+            .map(([word, count]) => `${word}（${count}回）`)
+            .join('、');
+
+        html += `<p><b>${escapeHTML(prefix)}</b> → ${escapeHTML(next)}</p>`;
+    }
+
+    document.getElementById('patternResult').innerHTML =
+        html || '学習できるパターンがありません。';
+}
+
+// HTMLへの文字列挿入時のエスケープ
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    })[char]);
+}
+
+// コードのコピー
+function copyCode(id) {
+    const code = document.getElementById(id).textContent;
+
+    navigator.clipboard.writeText(code)
+        .then(() => alert('コードをコピーしました。'))
+        .catch(() => alert('コピーできませんでした。'));
+}
+</script>
+
+</body>
+</html>
