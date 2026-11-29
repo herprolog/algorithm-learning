@@ -2,126 +2,70 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="グラフアルゴリズムの仕組みや具体的な問題の解法を学ぶ教材一覧です。">
-    <title>グラフアルゴリズム | Algorithm Learning</title>
-    <link rel="stylesheet" href="../css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>グラフアルゴリズム | Algorithm Learning</title>
+  <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
+<header class="site-header"><div class="container header-inner">
+  <a class="site-logo" href="../index.html">Algorithm Learning</a>
+  <nav class="site-nav">
+    <a href="../index.html">トップ</a>
+    <a href="../dynamic-programming/">動的計画法</a>
+    <a href="../natural-language-processing/">自然言語処理</a>
+  </nav>
+</div></header>
 
-<header class="site-header">
-    <div class="container header-inner">
-        <a href="../index.html" class="site-logo">Algorithm Learning</a>
-        <nav class="site-nav">
-            <a href="../index.html">ホーム</a>
-            <a href="../basic-algorithms/">基礎</a>
-            <a href="../dynamic-programming/">動的計画法</a>
-            <a href="../string-algorithms/">文字列処理</a>
-        </nav>
-    </div>
-</header>
-
-<section class="page-title">
-    <div class="container">
-        <div class="breadcrumb">
-            <a href="../index.html">ホーム</a> / グラフアルゴリズム
-        </div>
-        <h1>グラフアルゴリズム</h1>
-        <p>
-            頂点と辺によって表現されるグラフを用いて、
-            探索・経路・組み合わせなどの問題を解くアルゴリズムを学びます。
-        </p>
-    </div>
-</section>
+<section class="page-title"><div class="container">
+  <div class="breadcrumb"><a href="../index.html">トップ</a> / グラフアルゴリズム</div>
+  <span class="eyebrow">GRAPH ALGORITHMS</span>
+  <h1>グラフアルゴリズム</h1>
+  <p>頂点と辺で表現されるグラフを使い、探索・経路・ネットワーク上の問題を解きます。</p>
+</div></section>
 
 <main class="container">
-
-    <section class="section">
-        <div class="section-heading">
-            <h2>グラフとは</h2>
-            <p>
-                グラフは、頂点（ノード）と辺（エッジ）によって
-                物事のつながりや関係を表現するデータ構造です。
-                ネットワーク、経路探索、割り当て問題などに利用されます。
-            </p>
-        </div>
-    </section>
-
-    <section class="section">
-        <div class="section-heading">
-            <h2>公開中の教材</h2>
-            <p>実際に操作しながら、アルゴリズムの動作を確認できます。</p>
-        </div>
-
-        <div class="card-grid">
-
-            <a class="card" href="maximum-bipartite-matching/">
-                <span class="card-category">MATCHING</span>
-                <h3>最大二部マッチング問題</h3>
-                <p>
-                    2つのグループ間で重複しないペアを最大数作る問題です。
-                    頂点や辺を自由に設定し、増加路によって
-                    マッチングが更新される様子を確認できます。
-                </p>
-                <span class="card-link">教材を開く →</span>
-            </a>
-
-        </div>
-    </section>
-
-    <section class="section">
-        <div class="section-heading">
-            <h2>今後追加するテーマ</h2>
-        </div>
-
-        <div class="card-grid">
-
-            <div class="card">
-                <span class="card-category">GRAPH SEARCH</span>
-                <h3>幅優先探索（BFS）</h3>
-                <p>
-                    始点から近い頂点を順番に探索する方法です。
-                    重みのないグラフの最短経路探索などに利用されます。
-                </p>
-                <span class="card-link">教材準備中</span>
-            </div>
-
-            <div class="card">
-                <span class="card-category">GRAPH SEARCH</span>
-                <h3>深さ優先探索（DFS）</h3>
-                <p>
-                    ある経路を可能な限り深く探索してから、
-                    別の経路に戻る方法です。
-                </p>
-                <span class="card-link">教材準備中</span>
-            </div>
-
-            <div class="card">
-                <span class="card-category">SHORTEST PATH</span>
-                <h3>ダイクストラ法</h3>
-                <p>
-                    辺に重みがあるグラフで、
-                    始点から各頂点までの最短距離を求めます。
-                </p>
-                <span class="card-link">教材準備中</span>
-            </div>
-
-        </div>
-    </section>
-
-    <div class="related-links">
-        <a class="button" href="../index.html">教材一覧に戻る</a>
+  <section class="section">
+    <div class="section-heading"><h2>グラフとは</h2></div>
+    <div class="article">
+      <p>グラフは、頂点（ノード）と辺（エッジ）によって対象同士の関係を表すデータ構造です。</p>
+      <p>道路網、通信ネットワーク、SNSのつながり、タスクの依存関係などを表現できます。</p>
+      <h3>グラフで扱う代表的な問題</h3>
+      <ul>
+        <li>頂点同士がつながっているかを調べる。</li>
+        <li>ある頂点から別の頂点までの経路を探す。</li>
+        <li>最も短い経路を求める。</li>
+        <li>異なるグループ間で適切な組み合わせを作る。</li>
+      </ul>
     </div>
+  </section>
 
+  <section class="section">
+    <div class="section-heading">
+      <h2>公開中の教材</h2>
+      <p>グラフを操作しながら、アルゴリズムの動作を確認できます。</p>
+    </div>
+    <div class="card-grid">
+      <a class="card" href="maximum-bipartite-matching/">
+        <span class="card-category">BIPARTITE MATCHING</span>
+        <h3>最大二部マッチング問題</h3>
+        <p>2つのグループ間で重複しないペアを最大数作ります。辺を自由に編集し、増加路による更新を確認できます。</p>
+        <span class="card-link">教材を開く →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading"><h2>今後扱うテーマ</h2></div>
+    <div class="card-grid">
+      <article class="card"><span class="card-category">GRAPH SEARCH</span><h3>幅優先探索（BFS）</h3><p>始点から近い頂点を順に探索します。</p><span class="card-link">教材準備中</span></article>
+      <article class="card"><span class="card-category">GRAPH SEARCH</span><h3>深さ優先探索（DFS）</h3><p>進めるところまで探索してから戻る処理を繰り返します。</p><span class="card-link">教材準備中</span></article>
+      <article class="card"><span class="card-category">SHORTEST PATH</span><h3>ダイクストラ法</h3><p>辺に重みがあるグラフで、始点からの最短距離を求めます。</p><span class="card-link">教材準備中</span></article>
+    </div>
+  </section>
+  <div class="related-links"><a class="button" href="../index.html">教材一覧へ戻る</a></div>
 </main>
 
-<footer class="site-footer">
-    <div class="container">
-        <strong>Algorithm Learning</strong>
-        <p>グラフアルゴリズムの学習教材</p>
-    </div>
-</footer>
-
+<footer class="site-footer"><div class="container"><strong>Algorithm Learning</strong></div></footer>
 </body>
 </html>
