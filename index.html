@@ -4,50 +4,259 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>文字列アルゴリズム | Algorithm Learning</title>
-  <link rel="stylesheet" href="../css/style.css">
+  <meta name="description" content="アルゴリズムの仕組みを、図解・具体例・インタラクティブなデモを通して学べる学習サイトです。">
+  <meta name="theme-color" content="#3157d5">
+  <title>Algorithm Learning | アルゴリズムを学ぶ</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
-<header class="site-header"><div class="container header-inner">
-  <a class="site-logo" href="../index.html">Algorithm Learning</a>
-  <nav class="site-nav">
-    <a href="../index.html">トップ</a>
-    <a href="../natural-language-processing/">自然言語処理</a>
-    <a href="../sorting-and-searching/">探索・ソート</a>
-  </nav>
-</div></header>
 
-<section class="page-title"><div class="container">
-  <div class="breadcrumb"><a href="../index.html">トップ</a> / 文字列アルゴリズム</div>
-  <span class="eyebrow">STRING ALGORITHMS</span>
-  <h1>文字列アルゴリズム</h1>
-  <p>文字列の中から特定のパターンを探す、文字列同士を比較するなど、文字を対象とした処理を扱います。</p>
-</div></section>
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="index.html">Algorithm Learning</a>
 
-<main class="container">
-  <section class="section">
-    <div class="section-heading"><h2>文字列処理の代表的な問題</h2></div>
-    <div class="card-grid">
-      <article class="card"><span class="card-category">STRING SEARCH</span><h3>文字列検索</h3><p>長い文字列の中から、指定したパターンが出現する位置を探します。</p><span class="card-link">教材準備中</span></article>
-      <article class="card"><span class="card-category">STRING MATCHING</span><h3>パターン照合</h3><p>KMP法などを使い、無駄な比較を減らしながら文字列を照合します。</p><span class="card-link">教材準備中</span></article>
-      <article class="card"><span class="card-category">EDIT DISTANCE</span><h3>編集距離</h3><p>文字列を別の文字列へ変換するために必要な操作回数を求めます。</p><span class="card-link">教材準備中</span></article>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="#materials">教材一覧</a>
+        <a href="#featured">公開中の教材</a>
+        <a href="#about">このサイトについて</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- メインビジュアル -->
+  <section class="hero">
+    <div class="container">
+      <span class="hero-label">ALGORITHM &amp; COMPUTER SCIENCE</span>
+
+      <h1>
+        アルゴリズムを、<br>
+        理解して使える知識に。
+      </h1>
+
+      <p>
+        アルゴリズムの考え方から具体的な実装まで。
+        図解や操作できるデモを通して、コンピュータが問題を解く仕組みを学びます。
+      </p>
+
+      <div class="related-links">
+        <a class="button" href="#materials">教材を探す</a>
+        <a class="button" href="#featured">公開中の教材を見る</a>
+      </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="section-heading"><h2>関連教材</h2><p>単語や文章の並びを扱う教材は、自然言語処理のページにもまとめています。</p></div>
-    <div class="card-grid">
-      <a class="card" href="../natural-language-processing/n-gram/">
-        <span class="card-category">LANGUAGE MODEL</span>
-        <h3>N-gramモデル</h3>
-        <p>連続する単語の並びを利用して、次に現れる単語を予測する言語モデルです。</p>
-        <span class="card-link">教材を開く →</span>
-      </a>
-    </div>
-  </section>
-  <div class="related-links"><a class="button" href="../index.html">教材一覧へ戻る</a></div>
-</main>
+  <main class="container">
 
-<footer class="site-footer"><div class="container"><strong>Algorithm Learning</strong></div></footer>
+    <!-- 公開中の教材 -->
+    <section class="section" id="featured">
+      <div class="section-heading">
+        <span class="section-kicker">FEATURED LESSONS</span>
+        <h2>公開中の教材</h2>
+        <p>
+          実際に操作しながら、アルゴリズムの動作や計算過程を確認できる教材です。
+        </p>
+      </div>
+
+      <div class="card-grid">
+
+        <a class="card" href="dynamic-programming/knapsack/">
+          <span class="card-category">DYNAMIC PROGRAMMING</span>
+          <h3>ナップサック問題</h3>
+          <p>
+            限られた容量の中で価値を最大化する組み合わせを考えます。
+            DP表を一つずつ計算しながら、動的計画法の仕組みを学びます。
+          </p>
+          <span class="card-link">教材を読む・試す →</span>
+        </a>
+
+        <a class="card" href="graph-algorithms/maximum-bipartite-matching/">
+          <span class="card-category">GRAPH ALGORITHMS</span>
+          <h3>最大二部マッチング問題</h3>
+          <p>
+            2つのグループの間で、重複しない組み合わせを最大数作る問題です。
+            グラフを編集し、増加路によるマッチングの変化を確認できます。
+          </p>
+          <span class="card-link">教材を読む・試す →</span>
+        </a>
+
+        <a class="card" href="natural-language-processing/n-gram/">
+          <span class="card-category">NATURAL LANGUAGE PROCESSING</span>
+          <h3>N-gramモデル</h3>
+          <p>
+            直前の単語の並びから、次に現れる単語を予測する仕組みを学びます。
+            文章生成のデモとPythonによる実装を扱います。
+          </p>
+          <span class="card-link">教材を読む・試す →</span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- 分野別教材 -->
+    <section class="section" id="materials">
+      <div class="section-heading">
+        <span class="section-kicker">LEARNING CATEGORIES</span>
+        <h2>分野から教材を探す</h2>
+        <p>
+          学びたいテーマを選択してください。各ページから、その分野の教材に進めます。
+        </p>
+      </div>
+
+      <div class="card-grid">
+
+        <a class="card" href="basic-algorithms/">
+          <span class="card-category">01 / FUNDAMENTALS</span>
+          <h3>アルゴリズムの基礎</h3>
+          <p>
+            アルゴリズムとは何か、計算量とは何か。
+            プログラムが問題を解くための基本的な考え方を学びます。
+          </p>
+          <span class="card-link">分野のページへ →</span>
+        </a>
+
+        <a class="card" href="sorting-and-searching/">
+          <span class="card-category">02 / SEARCH &amp; SORT</span>
+          <h3>探索・ソート</h3>
+          <p>
+            データの中から目的の値を探す方法や、
+            データを一定の規則に従って並べ替える方法を学びます。
+          </p>
+          <span class="card-link">分野のページへ →</span>
+        </a>
+
+        <a class="card" href="dynamic-programming/">
+          <span class="card-category">03 / DYNAMIC PROGRAMMING</span>
+          <h3>動的計画法</h3>
+          <p>
+            部分問題の答えを保存して再利用することで、
+            複雑な問題を効率よく解く方法を学びます。
+          </p>
+          <span class="card-link">分野のページへ →</span>
+        </a>
+
+        <a class="card" href="graph-algorithms/">
+          <span class="card-category">04 / GRAPH THEORY</span>
+          <h3>グラフアルゴリズム</h3>
+          <p>
+            頂点と辺で表現されるグラフを使い、
+            探索・経路・ネットワーク上の問題を解く方法を学びます。
+          </p>
+          <span class="card-link">分野のページへ →</span>
+        </a>
+
+        <a class="card" href="string-algorithms/">
+          <span class="card-category">05 / STRING ALGORITHMS</span>
+          <h3>文字列アルゴリズム</h3>
+          <p>
+            文字列の検索やパターン照合など、
+            文字を対象としたアルゴリズムを学びます。
+          </p>
+          <span class="card-link">分野のページへ →</span>
+        </a>
+
+        <a class="card" href="natural-language-processing/">
+          <span class="card-category">06 / NATURAL LANGUAGE PROCESSING</span>
+          <h3>自然言語処理</h3>
+          <p>
+            人間が使う言葉をコンピュータで処理する仕組みを学びます。
+            文章の分析や言語モデルなどを扱います。
+          </p>
+          <span class="card-link">分野のページへ →</span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- 学習の進め方 -->
+    <section class="section">
+      <div class="section-heading">
+        <span class="section-kicker">HOW TO LEARN</span>
+        <h2>教材の進め方</h2>
+        <p>
+          説明を読むだけでなく、実際に手を動かして理解を深めることを目指します。
+        </p>
+      </div>
+
+      <div class="article">
+
+        <div class="step">
+          <span class="step-number">1</span>
+          <div>
+            <h3>仕組みを理解する</h3>
+            <p>
+              まずは問題の内容やアルゴリズムの基本的な考え方を確認します。
+              専門用語や数式だけでなく、具体例を使って説明します。
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <span class="step-number">2</span>
+          <div>
+            <h3>動作を確認する</h3>
+            <p>
+              操作できるデモがある教材では、入力や条件を変更して、
+              アルゴリズムの動作がどのように変化するかを確かめます。
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <span class="step-number">3</span>
+          <div>
+            <h3>実装に挑戦する</h3>
+            <p>
+              必要に応じてプログラムの実装例を確認し、
+              自分でもアルゴリズムを実装できることを目指します。
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- サイトについて -->
+    <section class="section" id="about">
+      <div class="section-heading">
+        <span class="section-kicker">ABOUT</span>
+        <h2>Algorithm Learning について</h2>
+      </div>
+
+      <div class="article">
+        <p>
+          Algorithm Learning は、アルゴリズムや計算機科学に関する知識を
+          分かりやすく学ぶための教材サイトです。
+        </p>
+
+        <p>
+          アルゴリズムは、プログラミングを行ううえで重要な考え方です。
+          しかし、コードだけを読んでも、なぜその処理で問題が解けるのか、
+          どのような仕組みで動いているのかを理解するのは簡単ではありません。
+        </p>
+
+        <p>
+          このサイトでは、問題の背景・考え方・具体的な計算過程・実装を
+          できるだけ一貫して説明することを目指しています。
+        </p>
+
+        <div class="notice">
+          教材は順次追加・更新していきます。
+          各分野のページから、公開済みの教材を確認できます。
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    <div class="container">
+      <strong>Algorithm Learning</strong>
+      <p>アルゴリズムと計算機科学を学ぶための教材サイト</p>
+    </div>
+  </footer>
+
 </body>
 </html>
