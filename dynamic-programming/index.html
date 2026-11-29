@@ -4,180 +4,63 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ナップサック問題を例に、動的計画法の状態・遷移式・DP表の計算を操作しながら学びます。">
-  <title>ナップサック問題と動的計画法 | Algorithm Learning</title>
-  <link rel="stylesheet" href="../../css/style.css">
+  <title>動的計画法 | Algorithm Learning</title>
+  <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="site-logo" href="../../index.html">Algorithm Learning</a>
-    <nav class="site-nav">
-      <a href="../../index.html">トップ</a>
-      <a href="../index.html">動的計画法</a>
-      <a href="../../graph-algorithms/">グラフ</a>
-    </nav>
-  </div>
-</header>
+<header class="site-header"><div class="container header-inner">
+  <a class="site-logo" href="../index.html">Algorithm Learning</a>
+  <nav class="site-nav">
+    <a href="../index.html">トップ</a>
+    <a href="../graph-algorithms/">グラフ</a>
+    <a href="../natural-language-processing/">自然言語処理</a>
+  </nav>
+</div></header>
 
-<section class="page-title">
-  <div class="container">
-    <div class="breadcrumb">
-      <a href="../../index.html">トップ</a> /
-      <a href="../index.html">動的計画法</a> /
-      ナップサック問題
-    </div>
-    <span class="eyebrow">DYNAMIC PROGRAMMING / INTERACTIVE LESSON</span>
-    <h1>ナップサック問題</h1>
-    <p>限られた容量の中で、どの品物を選べば価値の合計を最大にできるでしょうか。動的計画法の考え方を、実際にDP表を計算しながら理解します。</p>
-  </div>
-</section>
+<section class="page-title"><div class="container">
+  <div class="breadcrumb"><a href="../index.html">トップ</a> / 動的計画法</div>
+  <span class="eyebrow">DYNAMIC PROGRAMMING</span>
+  <h1>動的計画法</h1>
+  <p>小さな部分問題の答えを保存して再利用し、全体の問題を効率よく解く手法です。</p>
+</div></section>
 
 <main class="container">
   <section class="section">
+    <div class="section-heading">
+      <h2>動的計画法の考え方</h2>
+      <p>同じ計算を何度も繰り返す代わりに、部分問題の結果を表などに記録します。</p>
+    </div>
     <div class="article">
-      <h2>1. ナップサック問題とは</h2>
-      <p>ナップサック問題は、重さと価値が決められた複数の品物から、容量の制限を超えないように品物を選び、価値の合計を最大化する問題です。</p>
-
-      <div class="example">
-        <strong>例：旅行に持っていく荷物を選ぶ</strong>
-        <ul>
-          <li>バッグには合計7kgまで入れられる。</li>
-          <li>本：重さ2kg、価値3</li>
-          <li>水筒：重さ3kg、価値4</li>
-          <li>上着：重さ4kg、価値5</li>
-          <li>お菓子：重さ5kg、価値6</li>
-        </ul>
-        重さの合計が7kgを超えない範囲で、価値の合計が最大になる組み合わせを探します。
+      <h3>基本となる3つの要素</h3>
+      <ol>
+        <li><strong>状態：</strong>何を求めるための値なのかを定義する。</li>
+        <li><strong>遷移：</strong>既に求めた状態から、新しい状態を計算する方法を定める。</li>
+        <li><strong>初期条件：</strong>計算を開始するための最初の値を決める。</li>
+      </ol>
+      <div class="notice">
+        動的計画法では、状態の意味を正確に定義することが重要です。
+        「何を表す値なのか」が曖昧なままでは、正しい遷移式を作れません。
       </div>
-
-      <h3>何が難しいのか</h3>
-      <p>品物が増えると、選ぶ・選ばないの組み合わせが急激に増加します。品物がn個なら、単純に全組み合わせを調べる方法では最大で \(2^n\) 通りを確認することになります。</p>
-      <p>動的計画法を使うと、同じ部分問題を何度も計算せずに済みます。</p>
-
-      <h2>2. 動的計画法で考える</h2>
-      <h3>状態を定義する</h3>
-      <p>次のように状態を定義します。</p>
-      <div class="formula">dp[i][w] = 最初のi個の品物だけを使い、容量w以内で得られる最大価値</div>
-      <p>例えば、dp[2][5] は「最初の2個の品物だけを使い、容量5以内で得られる最大価値」です。</p>
-
-      <h3>選択肢は2つ</h3>
-      <p>i番目の品物について、選択肢は「入れない」と「入れる」の2つです。</p>
-      <div class="example">
-        <strong>入れない場合</strong>
-        <p>1つ前の行と同じ容量の値を引き継ぎます。</p>
-        <div class="formula">dp[i-1][w]</div>
-        <strong>入れる場合</strong>
-        <p>品物の重さを容量から引き、その状態に品物の価値を加えます。</p>
-        <div class="formula">dp[i-1][w-weight[i]] + value[i]</div>
-      </div>
-
-      <h3>遷移式</h3>
-      <p>品物が容量に収まらない場合は入れられません。それ以外の場合は、入れる場合と入れない場合の大きい方を選びます。</p>
-      <div class="formula">
-        dp[i][w] = dp[i-1][w] （weight[i] &gt; w）
-      </div>
-      <div class="formula">
-        dp[i][w] = max(dp[i-1][w], dp[i-1][w-weight[i]] + value[i])
-      </div>
-
-      <h3>初期条件</h3>
-      <p>品物を1つも使えない場合、得られる価値は0です。また、容量が0の場合も品物を入れられないため価値は0です。</p>
-      <div class="formula">dp[0][w] = 0</div>
-
-      <h2>3. DP表を操作して計算する</h2>
-      <p>以下の入力欄から容量や品物を変更できます。「この設定で計算開始」を押すとDP表が作られます。次のマスへ進みながら、各状態がどのように計算されるか確認してください。</p>
     </div>
-  </section>
-
-  <section class="panel">
-    <h2>問題の設定</h2>
-    <label for="capacity">ナップサックの容量</label>
-    <input type="number" id="capacity" min="1" max="20" value="7">
-
-    <h3>品物の設定</h3>
-    <p class="note">品物ごとに名前・重さ・価値を設定できます。</p>
-    <div id="itemsEditor"></div>
-
-    <div class="controls">
-      <button id="addItemBtn" class="secondary">＋ 品物を追加</button>
-      <button id="calculateBtn">この設定で計算開始</button>
-    </div>
-    <p id="errorMessage" class="error" role="alert"></p>
-    <p class="note">容量は1～20、品物は最大8個です。重さは1以上、価値は0以上の整数にしてください。</p>
-  </section>
-
-  <section class="panel">
-    <h2>DP表の計算過程</h2>
-    <p>行は使用できる品物の数、列はナップサックの容量を表します。まだ計算していないマスは「・」で表示されます。</p>
-
-    <div class="table-scroll">
-      <table id="dpTable"></table>
-    </div>
-
-    <div class="note">青色：直前に計算したマス　／　緑色：計算済みのマス</div>
-
-    <div class="progress"><div id="progressBar"></div></div>
-    <p id="progressText">0 / 0 マス</p>
-
-    <div class="controls">
-      <button id="prevBtn" class="secondary">← 戻る</button>
-      <button id="nextBtn">次のマスを計算 →</button>
-      <button id="allBtn" class="secondary">最後まで進める</button>
-      <button id="resetBtn" class="secondary">最初から</button>
-    </div>
-
-    <div class="explain">
-      <h3 id="stepTitle">表の意味を確認しよう</h3>
-      <p id="explanation">dp[i][w] は、最初のi個の品物を使い、容量w以内で得られる最大価値です。</p>
-      <div id="calculation"></div>
-    </div>
-  </section>
-
-  <section class="panel">
-    <h2>最終結果</h2>
-    <div class="answer">
-      <div>最大価値<strong id="finalValue">—</strong></div>
-      <div>選んだ品物<strong id="chosenItems">—</strong></div>
-      <div>合計重量<strong id="totalWeight">—</strong></div>
-    </div>
-    <p id="answerNote">最後まで進めると結果が表示されます。</p>
   </section>
 
   <section class="section">
-    <div class="article">
-      <h2>4. 計算量を考える</h2>
-      <p>品物の数をn、ナップサックの容量をWとすると、DP表にはおよそ n×W 個の状態があります。それぞれの状態を定数時間で計算するため、時間計算量は O(nW) です。</p>
-      <p>ただし、Wは容量の数値そのものです。入力のビット数に対しては多項式時間とは限らないため、厳密には擬多項式時間アルゴリズムと呼ばれます。</p>
-
-      <h2>5. 理解度チェック</h2>
-      <h3>問題1</h3>
-      <p>dp[i][w] が表しているものは何でしょうか。</p>
-      <ol>
-        <li>i個目の品物だけを使ったときの価値</li>
-        <li>最初のi個の品物を使い、容量w以内で得られる最大価値</li>
-        <li>容量wを超えたときの超過重量</li>
-      </ol>
-      <h3>問題2</h3>
-      <p>品物の重さが現在の容量より大きい場合、どうすればよいでしょうか。</p>
-      <ol>
-        <li>その品物を必ず入れる</li>
-        <li>価値を2倍にする</li>
-        <li>その品物を入れず、1つ前の行の値を引き継ぐ</li>
-      </ol>
-      <div class="notice">
-        答え：問題1は2、問題2は3です。DP表の計算をもう一度進めて、式と対応させてみましょう。
-      </div>
+    <div class="section-heading">
+      <h2>公開中の教材</h2>
+      <p>このリポジトリ内にある教材です。</p>
+    </div>
+    <div class="card-grid">
+      <a class="card" href="knapsack/">
+        <span class="card-category">KNAPSACK PROBLEM</span>
+        <h3>ナップサック問題</h3>
+        <p>容量に制限があるとき、品物をどのように選べば価値の合計を最大化できるかを考えます。DP表を操作しながら学べます。</p>
+        <span class="card-link">教材を開く →</span>
+      </a>
     </div>
   </section>
-
-  <div class="related-links">
-    <a class="button" href="../index.html">動的計画法の教材一覧</a>
-    <a class="button" href="../../index.html">トップページ</a>
-  </div>
+  <div class="related-links"><a class="button" href="../index.html">教材一覧へ戻る</a></div>
 </main>
 
-<footer class="site-footer"><div class="container"><strong>Algorithm Learning</strong><p>ナップサック問題と動的計画法</p></div></footer>
-<script src="script.js"></script>
+<footer class="site-footer"><div class="container"><strong>Algorithm Learning</strong></div></footer>
 </body>
 </html>
