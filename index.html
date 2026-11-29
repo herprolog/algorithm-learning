@@ -4,76 +4,123 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="アルゴリズムやデータ構造を、図や操作を通して学べるインタラクティブ教材集です。">
-    <title>アルゴリズム学習 | Herprolog</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="アルゴリズムを図解や実際の操作を通して学べるプログラミング学習サイト。">
+    <title>Algorithm Learning | アルゴリズムを学ぶ</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header class="site-header">
-        <a class="site-logo" href="./index.html">Algorithm Learning</a>
-        <span class="header-subtitle">アルゴリズム学習教材集</span>
-    </header>
 
-    <main class="container">
-        <section class="hero">
-            <p class="eyebrow">LEARNING BY DOING</p>
-            <h1>アルゴリズムを、<br>見て・動かして・理解する。</h1>
-            <p class="hero-description">
-                アルゴリズムやデータ構造について、実際に操作しながら学べる教材をまとめています。
-                各教材では、問題の考え方から具体的な処理の流れまでを解説します。
-            </p>
-        </section>
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="index.html" class="site-logo">Algorithm Learning</a>
+        <nav class="site-nav">
+            <a href="index.html">ホーム</a>
+            <a href="dynamic-programming/">動的計画法</a>
+            <a href="graph-algorithms/">グラフ</a>
+            <a href="basic-algorithms/">基礎</a>
+        </nav>
+    </div>
+</header>
 
-        <section class="category-section">
-            <div class="section-heading">
-                <p class="eyebrow">CATEGORIES</p>
-                <h2>学習する分野を選ぶ</h2>
-            </div>
+<section class="hero">
+    <div class="container">
+        <span class="hero-label">PROGRAMMING & ALGORITHMS</span>
+        <h1>アルゴリズムを、<br>見て・動かして・理解する。</h1>
+        <p>
+            アルゴリズムの仕組みを、文章だけでなく図や実際の操作を通して学ぶための教材集です。
+            基本的な考え方から、応用的なアルゴリズムまで、段階的に理解を深められます。
+        </p>
+    </div>
+</section>
 
-            <div class="category-grid">
-                <a class="category-card" href="dynamic-programming/index.html">
-                    <span class="category-number">01</span>
-                    <h3>動的計画法</h3>
-                    <p>
-                        小さな問題の解を利用して、大きな問題の解を求めるアルゴリズムを学びます。
-                    </p>
-                    <span class="card-link">教材を見る →</span>
-                </a>
+<main class="container">
 
-                <a class="category-card" href="graph-algorithms/index.html">
-                    <span class="category-number">02</span>
-                    <h3>グラフアルゴリズム</h3>
-                    <p>
-                        頂点と辺で表現される関係を扱うアルゴリズムを学びます。
-                    </p>
-                    <span class="card-link">教材を見る →</span>
-                </a>
+    <section class="section">
+        <div class="section-heading">
+            <h2>分野から学ぶ</h2>
+            <p>興味のある分野から教材を探せます。</p>
+        </div>
 
-                <a class="category-card" href="natural-language-processing/index.html">
-                    <span class="category-number">03</span>
-                    <h3>自然言語処理</h3>
-                    <p>
-                        コンピュータによる文章の分析や、言語モデルの基礎を学びます。
-                    </p>
-                    <span class="card-link">教材を見る →</span>
-                </a>
-            </div>
-        </section>
+        <div class="card-grid">
 
-        <section class="about-section">
-            <p class="eyebrow">ABOUT</p>
-            <h2>このサイトについて</h2>
-            <p>
-                このサイトは、アルゴリズムを初めて学ぶ人でも理解できることを目指した教材集です。
-                単にコードを掲載するだけでなく、問題の背景、考え方、処理の仕組みを説明し、
-                実際に操作できる教材を通して理解を深められるようにしています。
-            </p>
-        </section>
-    </main>
+            <a class="card" href="basic-algorithms/">
+                <span class="card-category">BASIC</span>
+                <h3>アルゴリズムの基礎</h3>
+                <p>アルゴリズムとは何か、計算量や基本的な処理の考え方を学びます。</p>
+                <span class="card-link">教材を見る →</span>
+            </a>
 
-    <footer class="site-footer">
+            <a class="card" href="sorting-and-searching/">
+                <span class="card-category">SORTING & SEARCHING</span>
+                <h3>探索・ソート</h3>
+                <p>データを探す方法や並べ替える方法を学びます。</p>
+                <span class="card-link">教材を見る →</span>
+            </a>
+
+            <a class="card" href="dynamic-programming/">
+                <span class="card-category">DYNAMIC PROGRAMMING</span>
+                <h3>動的計画法</h3>
+                <p>小さな問題の答えを利用して、大きな問題を解く考え方を学びます。</p>
+                <span class="card-link">教材を見る →</span>
+            </a>
+
+            <a class="card" href="graph-algorithms/">
+                <span class="card-category">GRAPH THEORY</span>
+                <h3>グラフアルゴリズム</h3>
+                <p>頂点と辺で表される構造を利用した問題の解き方を学びます。</p>
+                <span class="card-link">教材を見る →</span>
+            </a>
+
+            <a class="card" href="string-algorithms/">
+                <span class="card-category">STRING ALGORITHMS</span>
+                <h3>文字列処理</h3>
+                <p>文字列の検索や解析、自然言語処理に関連する手法を学びます。</p>
+                <span class="card-link">教材を見る →</span>
+            </a>
+
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-heading">
+            <h2>個別教材</h2>
+            <p>特定のアルゴリズムや問題について詳しく学べます。</p>
+        </div>
+
+        <div class="card-grid">
+
+            <a class="card" href="https://herprolog.github.io/Explanation-of-the-Knapsack-Problem/">
+                <span class="card-category">DYNAMIC PROGRAMMING</span>
+                <h3>ナップサック問題</h3>
+                <p>容量制限のある荷物選択問題を通して、動的計画法を学びます。</p>
+                <span class="card-link">教材を見る →</span>
+            </a>
+
+            <a class="card" href="https://herprolog.github.io/Maximum-Bipartite-Matching/">
+                <span class="card-category">GRAPH ALGORITHMS</span>
+                <h3>最大二部マッチング問題</h3>
+                <p>二つの集合の間で、重複しない組み合わせを最大化する方法を学びます。</p>
+                <span class="card-link">教材を見る →</span>
+            </a>
+
+            <a class="card" href="https://herprolog.github.io/N-gram-model-study/">
+                <span class="card-category">NATURAL LANGUAGE PROCESSING</span>
+                <h3>N-gramモデル</h3>
+                <p>文章中の単語や文字の並びから、言語の特徴を捉える方法を学びます。</p>
+                <span class="card-link">教材を見る →</span>
+            </a>
+
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container">
         <p>Algorithm Learning</p>
-        <a href="https://github.com/herprolog">GitHub</a>
-    </footer>
+        <p>Algorithms are easier to understand when you can see them.</p>
+    </div>
+</footer>
+
 </body>
 </html>
