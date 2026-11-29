@@ -2,65 +2,68 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>自然言語処理 | Algorithm Learning</title>
-    <link rel="stylesheet" href="../style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>自然言語処理 | Algorithm Learning</title>
+  <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    <header class="site-header">
-        <a class="site-logo" href="../index.html">Algorithm Learning</a>
-        <span class="header-subtitle">アルゴリズム学習教材集</span>
-    </header>
+<header class="site-header"><div class="container header-inner">
+  <a class="site-logo" href="../index.html">Algorithm Learning</a>
+  <nav class="site-nav">
+    <a href="../index.html">トップ</a>
+    <a href="../string-algorithms/">文字列処理</a>
+    <a href="../dynamic-programming/">動的計画法</a>
+  </nav>
+</div></header>
 
-    <main class="container">
-        <nav class="breadcrumb">
-            <a href="../index.html">トップ</a> / 自然言語処理
-        </nav>
+<section class="page-title"><div class="container">
+  <div class="breadcrumb"><a href="../index.html">トップ</a> / 自然言語処理</div>
+  <span class="eyebrow">NATURAL LANGUAGE PROCESSING</span>
+  <h1>自然言語処理</h1>
+  <p>人間が日常的に使う言葉を、コンピュータで処理・分析するための技術を学びます。</p>
+</div></section>
 
-        <section class="page-intro">
-            <p class="eyebrow">NATURAL LANGUAGE PROCESSING</p>
-            <h1>自然言語処理</h1>
-            <p>
-                自然言語処理（NLP）は、人間が日常的に使う言葉をコンピュータで処理する技術です。
-                文章の分析や単語の出現確率、文章生成などの基礎を学びます。
-            </p>
-        </section>
+<main class="container">
+  <section class="section">
+    <div class="section-heading"><h2>この分野で学ぶこと</h2></div>
+    <div class="article">
+      <p>自然言語処理（NLP）は、文章や会話などの言語データをコンピュータで扱う技術です。</p>
+      <h3>主な処理</h3>
+      <ul>
+        <li>形態素解析：文章を単語などの単位に分割する。</li>
+        <li>文章分類：文章がどのカテゴリに属するかを判定する。</li>
+        <li>言語モデル：単語の並びから次に現れる単語を予測する。</li>
+        <li>文章ベクトル化：文章を数値の集合として表現する。</li>
+      </ul>
+    </div>
+  </section>
 
-        <section class="material-list">
-            <article class="material-card">
-                <h2>
-                    <a href="n-gram/index.html">N-gramモデル</a>
-                </h2>
-                <p>
-                    直前のN-1個の単語や文字をもとに、次に現れる要素を予測する言語モデルの基礎を学びます。
-                </p>
-                <span class="material-status">学習教材</span>
-            </article>
+  <section class="section">
+    <div class="section-heading">
+      <h2>公開中の教材</h2>
+      <p>このリポジトリ内の教材を掲載しています。</p>
+    </div>
+    <div class="card-grid">
+      <a class="card" href="n-gram/">
+        <span class="card-category">LANGUAGE MODEL</span>
+        <h3>N-gramモデル</h3>
+        <p>直前の単語の並びを手がかりに次の単語を予測します。デモで文章生成を体験し、Pythonで実装します。</p>
+        <span class="card-link">教材を開く →</span>
+      </a>
+    </div>
+  </section>
 
-            <article class="material-card">
-                <h2>形態素解析</h2>
-                <p>
-                    文章を意味を持つ最小単位に分割し、品詞などの情報を付与する処理を学びます。
-                </p>
-                <span class="material-status">今後追加予定</span>
-            </article>
+  <section class="section">
+    <div class="section-heading"><h2>今後扱うテーマ</h2></div>
+    <div class="card-grid">
+      <article class="card"><span class="card-category">TOKENIZATION</span><h3>形態素解析</h3><p>文章を意味を持つ単位に分割し、品詞などの情報を付与します。</p><span class="card-link">教材準備中</span></article>
+      <article class="card"><span class="card-category">TEXT REPRESENTATION</span><h3>TF-IDF</h3><p>文書中の単語の重要度を数値化します。</p><span class="card-link">教材準備中</span></article>
+    </div>
+  </section>
+  <div class="related-links"><a class="button" href="../index.html">教材一覧へ戻る</a></div>
+</main>
 
-            <article class="material-card">
-                <h2>TF-IDF</h2>
-                <p>
-                    文書中の単語の重要度を数値化する手法を学びます。
-                </p>
-                <span class="material-status">今後追加予定</span>
-            </article>
-        </section>
-
-        <a class="back-link" href="../index.html">← アルゴリズム学習トップへ戻る</a>
-    </main>
-
-    <footer class="site-footer">
-        <p>Algorithm Learning</p>
-        <a href="https://github.com/herprolog">GitHub</a>
-    </footer>
+<footer class="site-footer"><div class="container"><strong>Algorithm Learning</strong></div></footer>
 </body>
 </html>
