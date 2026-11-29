@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ナップサック問題の動的計画法</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>ナップサック問題を理解しよう</h1>
+    <p>荷物を入れられる容量に限りがあるとき、どの荷物を選べば最も大きな価値を得られるでしょうか？</p>
+    <p>数値を自由に変更して、ナップサック問題を体験できます。</p>
+  </header>
+
+  <section class="panel">
+    <h2>問題の設定</h2>
+
+    <label>
+      ナップサックの容量：
+      <input type="number" id="capacity" min="1" max="20" value="7">
+    </label>
+
+    <h3>品物の設定</h3>
+    <div id="itemsEditor"></div>
+
+    <div class="controls">
+      <button id="addItemBtn" class="secondary">＋ 品物を追加</button>
+      <button id="calculateBtn">この設定で計算開始</button>
+    </div>
+    <p id="errorMessage" class="error"></p>
+    <p class="note">容量は1～20、品物は最大8個まで設定できます。重さは1以上、価値は0以上の整数です。</p>
+  </section>
+
+  <section class="panel">
+    <h2>DP表</h2>
+    <p>行は使用できる品物の数、列はナップサックの容量です。</p>
+
+    <div class="table-scroll">
+      <table id="dpTable"></table>
+    </div>
+
+    <div class="legend">
+      <span>🔵 今回計算したマス</span>
+      <span>🟢 計算済みのマス</span>
+    </div>
+
+    <div class="progress">
+      <div id="progressBar"></div>
+    </div>
+    <p id="progressText">0 / 0 マス</p>
+
+    <div class="controls">
+      <button id="prevBtn" class="secondary">← 戻る</button>
+      <button id="nextBtn">次のマスを計算 →</button>
+      <button id="allBtn" class="secondary">最後まで進める</button>
+      <button id="resetBtn" class="secondary">最初から</button>
+    </div>
+
+    <div class="explain">
+      <h2 id="stepTitle">表の意味を確認しよう</h2>
+      <p id="explanation">
+        dp[i][w] は、最初のi個の品物を使い、
+        容量w以内で得られる最大価値です。
+      </p>
+      <div id="calculation"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>最終結果</h2>
+    <div class="answer">
+      <div>最大価値<br><strong id="finalValue">—</strong></div>
+      <div>選んだ品物<br><strong id="chosenItems">—</strong></div>
+      <div>合計重量<br><strong id="totalWeight">—</strong></div>
+    </div>
+    <p id="answerNote">最後まで進めると結果が表示されます。</p>
+  </section>
+
+  <section class="panel">
+    <h2>動的計画法の計算式</h2>
+    <p>品物を入れない場合と、入れる場合を比較します。</p>
+
+    <div class="formula">
+      dp[i][w] = dp[i-1][w]
+    </div>
+    <p>品物を入れない場合。</p>
+
+    <div class="formula">
+      dp[i][w] = max(
+      dp[i-1][w],
+      dp[i-1][w-weight[i]] + value[i]
+      )
+    </div>
+
+    <p>
+      品物を入れられる場合は、入れない場合と入れる場合を比較し、
+      価値が大きい方を選びます。
+    </p>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
