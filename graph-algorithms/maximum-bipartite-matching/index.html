@@ -4,125 +4,113 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>最大二部マッチング問題を理解しよう</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="最大二部マッチング問題を、二部グラフの編集と増加路探索の操作を通して学びます。">
+  <title>最大二部マッチング問題 | Algorithm Learning</title>
+  <link rel="stylesheet" href="../../css/style.css">
 </head>
 <body>
-<main>
-  <header>
-    <h1>最大二部マッチング問題を理解しよう</h1>
-    <p>
-      2つのグループの間で、互いに重複しないように
-      できるだけ多くのペアを作るにはどうすればよいでしょうか？
-    </p>
-    <p>
-      頂点や辺を自由に変更して、最大二部マッチングを体験できます。
-    </p>
-  </header>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-logo" href="../../index.html">Algorithm Learning</a>
+    <nav class="site-nav">
+      <a href="../../index.html">トップ</a>
+      <a href="../index.html">グラフアルゴリズム</a>
+      <a href="../../dynamic-programming/">動的計画法</a>
+    </nav>
+  </div>
+</header>
 
-  <section class="panel">
-    <h2>1. 最大二部マッチング問題とは？</h2>
-
-    <p>
-      二部グラフとは、頂点を2つのグループに分け、
-      異なるグループの頂点同士だけが辺で結ばれているグラフです。
-    </p>
-
-    <p>
-      最大二部マッチング問題では、辺で結ばれた頂点同士をペアにします。
-      ただし、1つの頂点が複数のペアに参加することはできません。
-    </p>
-
-    <div class="example">
-      <strong>例えば、次のような状況を考えてみましょう。</strong>
-      <ul>
-        <li>左側：仕事を希望する学生</li>
-        <li>右側：学生が担当できる仕事</li>
-        <li>辺：その学生が担当できる仕事の組み合わせ</li>
-      </ul>
-      できるだけ多くの学生に仕事を割り当てることが目標です。
+<section class="page-title">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="../../index.html">トップ</a> /
+      <a href="../index.html">グラフアルゴリズム</a> /
+      最大二部マッチング
     </div>
+    <span class="eyebrow">GRAPH ALGORITHMS / INTERACTIVE LESSON</span>
+    <h1>最大二部マッチング問題</h1>
+    <p>2つのグループの間で、互いに重複しないペアを最大数作る問題です。増加路を見つけてマッチングを更新する仕組みを学びます。</p>
+  </div>
+</section>
 
-    <p>
-      なお、最大マッチングとは、ペアの数を最大にする組み合わせです。
-      すべての頂点をペアにできるとは限りません。
-    </p>
+<main class="container">
+  <section class="section">
+    <div class="article">
+      <h2>1. 二部グラフとは</h2>
+      <p>二部グラフは、頂点を2つのグループに分け、異なるグループの頂点同士だけが辺で結ばれるグラフです。</p>
+      <div class="example">
+        <strong>例：学生と仕事の割り当て</strong>
+        <ul>
+          <li>左側：仕事を希望する学生</li>
+          <li>右側：担当する仕事</li>
+          <li>辺：その学生が担当できる仕事</li>
+        </ul>
+        同じ学生が複数の仕事を担当することはできず、同じ仕事を複数の学生に割り当てることもできません。
+      </div>
+
+      <h2>2. マッチングとは</h2>
+      <p>マッチングとは、どの2本も端点を共有しない辺の集合です。つまり、1つの頂点が複数のペアに参加することはありません。</p>
+      <p>最大マッチングは、マッチングに含まれる辺の数が最大となる組み合わせです。</p>
+      <div class="notice">
+        「最大」と「極大」は異なります。極大マッチングは、辺を追加できない状態ですが、必ずしも辺の数が最大とは限りません。
+      </div>
+
+      <h2>3. 増加路による解法</h2>
+      <p>現在のマッチングをさらに大きくできる経路を増加路と呼びます。</p>
+      <p>増加路では、マッチングに含まれない辺と、マッチングに含まれる辺が交互に現れます。経路上の辺の状態を反転させると、マッチング数が1つ増えます。</p>
+      <div class="formula">マッチング数：k → k + 1</div>
+      <h3>探索の考え方</h3>
+      <ol>
+        <li>左側の頂点から探索を開始する。</li>
+        <li>接続されている右側の頂点を調べる。</li>
+        <li>右側の頂点が未使用なら、その頂点とペアにする。</li>
+        <li>既に使用されている場合は、現在の相手を別の頂点へ移動できるか再帰的に調べる。</li>
+        <li>増加路が見つかればマッチングを更新する。</li>
+      </ol>
+    </div>
   </section>
 
   <section class="panel">
-    <h2>2. 問題の設定</h2>
+    <h2>4. グラフを設定する</h2>
+    <p>左右の頂点数を決め、辺を追加・削除して二部グラフを作成してください。</p>
 
     <div class="settings">
-      <label>
-        左側の頂点数：
-        <input type="number" id="leftCount"
-               min="1" max="8" value="4">
+      <label>左側の頂点数：
+        <input type="number" id="leftCount" min="1" max="8" value="4">
       </label>
-
-      <label>
-        右側の頂点数：
-        <input type="number" id="rightCount"
-               min="1" max="8" value="4">
+      <label>右側の頂点数：
+        <input type="number" id="rightCount" min="1" max="8" value="4">
       </label>
     </div>
 
     <h3>辺の設定</h3>
-    <p>
-      左側の頂点と右側の頂点を選択して、辺を追加してください。
-    </p>
-
     <div id="edgesEditor"></div>
-
     <div class="controls">
-      <button id="addEdgeBtn" class="secondary">
-        ＋ 辺を追加
-      </button>
-
-      <button id="calculateBtn">
-        この設定で計算開始
-      </button>
+      <button id="addEdgeBtn" class="secondary">＋ 辺を追加</button>
+      <button id="calculateBtn">この設定で計算開始</button>
     </div>
-
-    <p id="errorMessage" class="error"></p>
-
-    <p class="note">
-      左右の頂点数はそれぞれ1～8個です。
-      同じ頂点間に複数の辺を設定することはできません。
-    </p>
+    <p id="errorMessage" class="error" role="alert"></p>
+    <p class="note">左右の頂点数はそれぞれ1～8個です。同じ頂点間に重複した辺は設定できません。</p>
   </section>
 
   <section class="panel">
-    <h2>3. 二部グラフの状態</h2>
-
+    <h2>5. グラフの状態</h2>
     <div class="graph-legend">
       <span><i class="dot left-dot"></i> 左側の頂点</span>
       <span><i class="dot right-dot"></i> 右側の頂点</span>
       <span><i class="line matched-line"></i> マッチング済み</span>
       <span><i class="line current-line"></i> 今回の増加路</span>
     </div>
-
     <div class="graph-container">
-      <svg id="graph" viewBox="0 0 600 400"
-           role="img" aria-label="二部グラフの表示">
-      </svg>
+      <svg id="graph" viewBox="0 0 600 400" role="img" aria-label="二部グラフの状態"></svg>
     </div>
-
-    <p class="note">
-      青色の辺は今回の増加路、緑色の辺は現在のマッチングを表します。
-    </p>
+    <p class="note">緑色の辺は現在のマッチング、青色の辺は今回の探索で見つかった経路を示します。</p>
   </section>
 
   <section class="panel">
-    <h2>4. 計算の途中経過</h2>
-
-    <p>
-      左側の頂点を1つずつ調べ、マッチングを増やせるか探索します。
-    </p>
-
-    <div class="progress">
-      <div id="progressBar"></div>
-    </div>
-
+    <h2>6. アルゴリズムの途中経過</h2>
+    <p>左側の頂点を順番に調べ、マッチングを増やせるか探索します。</p>
+    <div class="progress"><div id="progressBar"></div></div>
     <p id="progressText">0 / 0 頂点</p>
 
     <div class="controls">
@@ -133,100 +121,60 @@
     </div>
 
     <div class="explain">
-      <h3 id="stepTitle">アルゴリズムを確認しよう</h3>
-      <p id="explanation">
-        左側の頂点から順番に、まだマッチングされていない
-        右側の頂点を探していきます。
-      </p>
+      <h3 id="stepTitle">探索を始めよう</h3>
+      <p id="explanation">左側の頂点から順番に、マッチングできる右側の頂点を探します。</p>
       <div id="calculation"></div>
     </div>
   </section>
 
   <section class="panel">
-    <h2>5. 最終結果</h2>
-
+    <h2>7. 最終結果</h2>
     <div class="answer">
-      <div>
-        最大マッチング数
-        <strong id="finalValue">—</strong>
-      </div>
-
-      <div>
-        マッチングされた頂点数
-        <strong id="matchedVertices">—</strong>
-      </div>
-
-      <div>
-        マッチングされなかった頂点数
-        <strong id="unmatchedVertices">—</strong>
-      </div>
+      <div>最大マッチング数<strong id="finalValue">—</strong></div>
+      <div>マッチングされた頂点数<strong id="matchedVertices">—</strong></div>
+      <div>未マッチング頂点数<strong id="unmatchedVertices">—</strong></div>
     </div>
-
     <h3>ペアの組み合わせ</h3>
     <div id="finalPairs">—</div>
-
-    <p id="answerNote">
-      最後まで進めると結果が表示されます。
-    </p>
+    <p id="answerNote">最後まで進めると結果が表示されます。</p>
   </section>
 
-  <section class="panel">
-    <h2>6. 増加路を使ったアルゴリズム</h2>
+  <section class="section">
+    <div class="article">
+      <h2>8. アルゴリズムの正しさ</h2>
+      <p>増加路が存在する限り、現在のマッチングは最大ではありません。増加路上の辺を反転すると、マッチングの辺数を1つ増やせます。</p>
+      <p>逆に、増加路が存在しないマッチングは最大マッチングです。これはベルジュの補題として知られています。</p>
 
-    <h3>マッチングとは？</h3>
-    <p>
-      マッチングとは、どの2本も端点を共有しない辺の集合です。
-      最大マッチングは、そのような辺の集合のうち、
-      辺の数が最も多いものです。
-    </p>
+      <h2>9. 計算量</h2>
+      <p>今回の実装は、左側の各頂点からDFSで増加路を探す方法です。頂点数をV、辺数をEとすると、単純な実装の計算量は O(VE) と表せます。</p>
+      <p>より大規模な二部マッチングでは、Hopcroft–Karp法など、より効率的なアルゴリズムも利用されます。</p>
 
-    <h3>増加路とは？</h3>
-    <p>
-      増加路とは、マッチングに含まれない辺と、
-      マッチングに含まれる辺が交互に現れ、
-      最初と最後がマッチングに含まれない辺になる経路です。
-    </p>
-
-    <p>
-      増加路を見つけたら、その経路上の辺について、
-      マッチングに含まれる辺と含まれない辺を入れ替えます。
-      するとマッチングの数が1つ増えます。
-    </p>
-
-    <div class="formula">
-      マッチング数 = マッチングに含まれる辺の数
+      <h2>10. 理解度チェック</h2>
+      <h3>問題1</h3>
+      <p>マッチングの条件として正しいものはどれでしょうか。</p>
+      <ol>
+        <li>すべての頂点を必ず使う</li>
+        <li>どの2本の辺も端点を共有しない</li>
+        <li>辺の数を必ず頂点数と同じにする</li>
+      </ol>
+      <h3>問題2</h3>
+      <p>増加路を利用すると、マッチング数はどうなるでしょうか。</p>
+      <ol>
+        <li>必ず1つ増える</li>
+        <li>必ず1つ減る</li>
+        <li>変化しない</li>
+      </ol>
+      <div class="notice">答え：問題1は2、問題2は1です。グラフの辺を変更して、増加路がどのように変わるか試してみましょう。</div>
     </div>
-
-    <h3>今回使用するDFS（深さ優先探索）</h3>
-
-    <p>
-      左側の頂点から出発して、マッチングできる右側の頂点を探します。
-    </p>
-
-    <ol>
-      <li>左側の頂点に接続されている右側の頂点を調べる。</li>
-      <li>右側の頂点が未使用なら、そのままマッチングする。</li>
-      <li>すでに使用されているなら、その右側の頂点と組になっている左側の頂点を調べ直す。</li>
-      <li>別の右側の頂点に移動できれば、組み合わせを変更する。</li>
-      <li>マッチングできる場所がなくなるまで繰り返す。</li>
-    </ol>
-
-    <p>
-      すべての左側の頂点について探索を行うことで、
-      最大マッチングを求めることができます。
-    </p>
-
-    <div class="formula">
-      計算量：O(VE)
-    </div>
-
-    <p class="note">
-      Vは頂点数、Eは辺の数です。
-      ここでは、DFSを用いた単純な増加路探索アルゴリズムを扱います。
-    </p>
   </section>
+
+  <div class="related-links">
+    <a class="button" href="../index.html">グラフアルゴリズム一覧</a>
+    <a class="button" href="../../index.html">トップページ</a>
+  </div>
 </main>
 
+<footer class="site-footer"><div class="container"><strong>Algorithm Learning</strong><p>最大二部マッチング問題</p></div></footer>
 <script src="script.js"></script>
 </body>
 </html>
