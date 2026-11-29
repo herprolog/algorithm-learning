@@ -1,0 +1,325 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f5f7fb;
+  color: #202b3c;
+  font-family: sans-serif;
+  line-height: 1.7;
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 25px 18px;
+}
+
+header {
+  padding: 15px 5px 20px;
+}
+
+h1 {
+  font-size: 2rem;
+  line-height: 1.4;
+}
+
+h2 {
+  font-size: 1.4rem;
+  border-bottom: 2px solid #e5eaf2;
+  padding-bottom: 8px;
+}
+
+h3 {
+  font-size: 1.1rem;
+}
+
+.panel {
+  background: white;
+  border: 1px solid #dce3ed;
+  border-radius: 14px;
+  padding: 20px;
+  margin: 18px 0;
+}
+
+input, select {
+  padding: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font: inherit;
+}
+
+input[type="number"] {
+  width: 85px;
+}
+
+.settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.edge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  margin: 8px 0;
+  background: #f7f9fc;
+  border: 1px solid #dce3ed;
+  border-radius: 10px;
+}
+
+.edge-row button {
+  margin-left: auto;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 15px 0;
+}
+
+button {
+  border: none;
+  border-radius: 9px;
+  padding: 10px 15px;
+  background: #2563eb;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #e9eef6;
+  color: #202b3c;
+}
+
+button.danger {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.note {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.error {
+  color: #dc2626;
+  font-weight: bold;
+}
+
+.example {
+  background: #eff6ff;
+  border: 1px solid #cbdcff;
+  border-radius: 10px;
+  padding: 15px;
+  margin: 15px 0;
+}
+
+.graph-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  font-size: 0.9rem;
+  color: #64748b;
+  margin-bottom: 12px;
+}
+
+.dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+.left-dot {
+  background: #3b82f6;
+}
+
+.right-dot {
+  background: #f59e0b;
+}
+
+.line {
+  display: inline-block;
+  width: 22px;
+  height: 4px;
+  margin-right: 4px;
+  vertical-align: middle;
+  border-radius: 3px;
+}
+
+.matched-line {
+  background: #16a34a;
+}
+
+.current-line {
+  background: #2563eb;
+}
+
+.graph-container {
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fbfcff;
+}
+
+#graph {
+  display: block;
+  width: 100%;
+  min-width: 400px;
+  height: auto;
+}
+
+.graph-edge {
+  stroke: #cbd5e1;
+  stroke-width: 2;
+}
+
+.graph-edge.matched {
+  stroke: #16a34a;
+  stroke-width: 4;
+}
+
+.graph-edge.current {
+  stroke: #2563eb;
+  stroke-width: 5;
+}
+
+.graph-node {
+  stroke: white;
+  stroke-width: 3;
+}
+
+.graph-node.left {
+  fill: #3b82f6;
+}
+
+.graph-node.right {
+  fill: #f59e0b;
+}
+
+.graph-label {
+  fill: white;
+  font-size: 14px;
+  font-weight: bold;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.graph-side-label {
+  fill: #64748b;
+  font-size: 15px;
+  font-weight: bold;
+  text-anchor: middle;
+}
+
+.progress {
+  height: 9px;
+  background: #e8edf5;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 18px;
+}
+
+#progressBar {
+  height: 100%;
+  width: 0;
+  background: #2563eb;
+  transition: width 0.2s;
+}
+
+.explain {
+  background: #eaf1ff;
+  border: 1px solid #cbdcff;
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 15px;
+}
+
+.explain h3 {
+  margin-top: 0;
+}
+
+.formula {
+  display: inline-block;
+  background: white;
+  border: 1px solid #d7e2fa;
+  border-radius: 8px;
+  padding: 10px 15px;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.answer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.answer div {
+  background: #f7f9fc;
+  border: 1px solid #dce3ed;
+  border-radius: 10px;
+  padding: 12px;
+  min-width: 150px;
+}
+
+.answer strong {
+  display: block;
+  font-size: 1.4rem;
+  color: #2563eb;
+}
+
+.pair-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pair {
+  padding: 10px 15px;
+  background: #e6f6ef;
+  border: 1px solid #b8e0ce;
+  border-radius: 9px;
+  font-weight: bold;
+}
+
+.empty {
+  color: #64748b;
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 12px;
+  }
+
+  .panel {
+    padding: 14px;
+  }
+
+  .edge-row {
+    align-items: flex-start;
+  }
+
+  .settings {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+}
